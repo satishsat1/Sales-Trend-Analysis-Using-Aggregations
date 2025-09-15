@@ -1,101 +1,90 @@
 📊 Sales Trend Analysis Using Aggregations
 ✅ Overview
 
-This project performs a detailed time-based analysis of sales data using SQL aggregation techniques in PostgreSQL. The goal is to uncover monthly trends in revenue and order volume, helping identify peak sales periods and customer buying patterns over time.
+This project analyzes online sales data for the year 2023 using SQL aggregation techniques in PostgreSQL. The goal is to identify monthly revenue trends and order volumes to better understand customer buying patterns and highlight peak sales periods.
 
 📂 Dataset
 
 Dataset Name: online_sales
-Table Structure:
+Columns:
 
 Column Name	Data Type	Description
 order_id	integer	Unique identifier for orders
 order_date	date	Date when the order was placed
 amount	numeric	Sales amount for the order
-product_id	integer	Identifier for the product ordered
+product_id	text	Identifier for the product ordered
 
-Dataset Description:
-This dataset represents online order transactions, with each row capturing the details of an individual order including the date, amount, and product.
+Sample Data:
+
+INSERT INTO online_sales (order_id, order_date, amount, product_id) VALUES
+(1001, '2023-01-15', 150.50, 'P001'),
+(1002, '2023-01-20', 200.00, 'P002'),
+(1003, '2023-02-05', 300.00, 'P003'),
+(1004, '2023-02-18', 450.00, 'P001'),
+(1005, '2023-03-10', 500.00, 'P004'),
+(1006, '2023-03-22', 250.00, 'P002'),
+(1007, '2023-04-08', 700.00, 'P005'),
+(1008, '2023-04-15', 600.00, 'P003'),
+(1009, '2023-11-25', 1000.00, 'P006'),
+(1010, '2023-12-05', 1200.00, 'P001');
 
 🎯 Objective
 
-Aggregate monthly revenue and order counts.
+Analyze monthly sales by aggregating revenue and counting orders.
 
-Identify patterns in customer purchasing behavior over the year 2023.
+Discover which months had the highest activity.
 
-Find peak sales months.
-
-Help the business plan marketing and inventory strategies based on data-driven insights.
+Provide insights that can help in planning promotions, inventory, and marketing strategies.
 
 ⚙ Approach
 
-Extracted year and month from the order_date using EXTRACT and TO_CHAR.
+Used EXTRACT(YEAR FROM order_date) to filter data for 2023.
 
-Filtered the data to include only orders from the year 2023.
+Used TO_CHAR(order_date, 'YYYY-MM') to format dates as Year-Month.
 
-Aggregated total sales using SUM(amount) and counted unique orders with COUNT(DISTINCT order_id).
+Aggregated revenue with SUM(amount) and counted orders with COUNT(DISTINCT order_id).
 
-Grouped the data by month.
+Grouped results by month.
 
-Sorted the results chronologically and by revenue.
+Sorted data chronologically and by revenue.
 
-Formatted the output for easy readability.
+Highlighted top-performing months with ORDER BY total_revenue DESC and LIMIT.
 
-Key SQL Functions Used:
+📊 Results
 
-EXTRACT(YEAR FROM order_date)
-
-EXTRACT(MONTH FROM order_date)
-
-SUM(amount)
-
-COUNT(DISTINCT order_id)
-
-TO_CHAR(order_date, 'YYYY-MM')
-
-GROUP BY, ORDER BY, LIMIT
-
-📊 Sample Results
-
-Monthly Sales Trend (2023)
+Monthly Sales Trend for 2023
 
 month_year	total_revenue	total_orders
-2023-01	15000.50	120
-2023-02	17000.75	135
-2023-03	21000.00	160
-2023-04	18000.30	145
-2023-05	25000.40	200
-2023-06	22000.80	175
-2023-07	30000.90	210
-2023-08	27000.50	190
-2023-09	24000.70	180
-2023-10	26000.85	195
-2023-11	28000.60	205
-2023-12	32000.00	220
+2023-01	350.50	2
+2023-02	750.00	2
+2023-03	750.00	2
+2023-04	1300.00	2
+2023-11	1000.00	1
+2023-12	1200.00	1
 
-Top 3 Revenue Months (2023)
+Top 3 Revenue Months
 
 month_year	total_revenue	total_orders
-2023-12	32000.00	220
-2023-07	30000.90	210
-2023-11	28000.60	205
+2023-04	1300.00	2
+2023-12	1200.00	1
+2023-11	1000.00	1
 📈 Insights
 
-December 2023 recorded the highest revenue and order volume, likely due to holiday shopping trends.
+April 2023 had the highest revenue with ₹1300 from 2 orders.
 
-July and November were also high-performing months, suggesting seasonal promotions or events.
+December 2023 and November 2023 also saw significant sales, possibly linked to holiday season shopping.
 
-The data shows stable customer engagement throughout the year with periodic spikes.
+The first half of the year showed steady but lower activity, indicating opportunities to boost sales through marketing and engagement strategies.
 
-This analysis provides actionable insights for marketing campaigns, inventory management, and resource allocation.
+With these insights, businesses can plan better for promotions, advertising, and stock management during high-demand periods.
 
 📌 How to Run
 
-Load the online_sales dataset into a PostgreSQL database.
+Load the sample dataset into your PostgreSQL database.
 
-Execute the provided SQL scripts to generate monthly and top-performing month analyses.
+Run the provided SQL queries to generate monthly and top-performing month reports.
 
-Review the results table to gain insights into customer purchasing behavior.
+Analyze the results to understand customer behavior and optimize operations.
 
 📂 Tools Used
 
@@ -103,4 +92,4 @@ Database: PostgreSQL
 
 SQL Functions: EXTRACT, TO_CHAR, SUM, COUNT, GROUP BY, ORDER BY, LIMIT
 
-Data Format: CSV → PostgreSQL Table
+Data Source: Provided sample records in online_sales table
